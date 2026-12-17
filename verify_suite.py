@@ -449,6 +449,8 @@ def main():
         ("Stage 4 vs Stage 3", "stage4_best_pipeline", "stage3_hybrid3_ga"),
         ("Stage 3 vs Stage 2", "stage3_hybrid3_ga", "stage2_hybrid2"),
         ("Stage 3 vs Tuned LNN (Ablation A)", "stage3_hybrid3_ga", "ablation_a_lnn_ga"),
+        ("Stage 4 vs Tuned LNN (Ablation A)", "stage4_best_pipeline", "ablation_a_lnn_ga"),
+        ("Tuned LNN vs Plain LNN (Stage 0)", "ablation_a_lnn_ga", "stage0_lnn"),
         ("Stage 4 vs Tuned LNN+Res (Ablation B)", "stage4_best_pipeline", "ablation_b_lnn_ga_res"),
         ("Tuned LNN+Res vs Tuned LNN", "ablation_b_lnn_ga_res", "ablation_a_lnn_ga"),
     ]

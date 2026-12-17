@@ -33,6 +33,7 @@ import json
 import os
 import random
 import time
+import urllib.request
 from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
@@ -73,6 +74,14 @@ TORCH_THREADS_TRAIN = 4
 
 DATA_TRAIN_PATH = "datasets/ECG5000/ECG5000_TRAIN.raw"
 DATA_TEST_PATH = "datasets/ECG5000/ECG5000_TEST.raw"
+DATA_TRAIN_URL = (
+    "https://raw.githubusercontent.com/tejaslodaya/timeseries-clustering-vae/"
+    "master/data/ECG5000/ECG5000_TRAIN"
+)
+DATA_TEST_URL = (
+    "https://raw.githubusercontent.com/tejaslodaya/timeseries-clustering-vae/"
+    "master/data/ECG5000/ECG5000_TEST"
+)
 
 
 class Small1DCNN(nn.Module):
@@ -99,8 +108,20 @@ class Small1DCNN(nn.Module):
         return self.head(feat)
 
 
+def ensure_ecg5000_downloaded():
+    """Downloads ECG5000 raw files if missing so the script runs on a fresh clone."""
+    os.makedirs(os.path.dirname(DATA_TRAIN_PATH), exist_ok=True)
+    for path, url in [(DATA_TRAIN_PATH, DATA_TRAIN_URL), (DATA_TEST_PATH, DATA_TEST_URL)]:
+        if not os.path.exists(path):
+            print(f"Downloading {url} -> {path} ...", flush=True)
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=30) as resp, open(path, "wb") as f:
+                f.write(resp.read())
+
+
 def load_pooled_ecg5000():
     """Pools official ECG5000 files and removes exact duplicate feature rows."""
+    ensure_ecg5000_downloaded()
     tr = np.loadtxt(DATA_TRAIN_PATH, delimiter=",")
     te = np.loadtxt(DATA_TEST_PATH, delimiter=",")
     pooled = np.vstack([tr, te])
@@ -571,7 +592,10 @@ def main():
         # Compute seed 0 test class counts without touching model training
         _, _, (_, y_test0), _ = make_seed_split(X, y, 0)
         test_counts_by_seed[0] = np.bincount(y_test0, minlength=N_CLASSES).tolist()
-        # Record seed 0 GA summary from the already-completed frozen seed 0 run
+        # Record seed 0 GA summary from the already-completed frozen seed 0 run.
+        # Note: 60.87 and 54.24 are transcribed verbatim from the initial `--seeds 0`
+        # timing run's stdout log (best_val_f1=0.6087 for LNN-GA, 0.5424 for Hybrid-GA),
+        # because the original timing CSV only stored final test metrics and configs.
         s0_df = pd.read_csv(args.merge_seed0)
         lnn0 = s0_df[s0_df["model_key"] == "ga_lnn"].iloc[0]
         hyb0 = s0_df[s0_df["model_key"] == "stage4_full"].iloc[0]
@@ -671,10 +695,13 @@ def main():
         print(sum_df.to_string(index=False))
 
         comps = [
+            ("Logistic Regression vs Small 1D-CNN", "logreg", "cnn1d"),
+            ("Logistic Regression vs Plain LNN", "logreg", "plain_lnn"),
+            ("Logistic Regression vs Stage 4", "logreg", "stage4_full"),
+            ("Logistic Regression vs GA-tuned LNN", "logreg", "ga_lnn"),
             ("Stage 4 vs GA-tuned LNN", "stage4_full", "ga_lnn"),
             ("Stage 4 vs Plain LNN", "stage4_full", "plain_lnn"),
             ("GA-tuned LNN vs Plain LNN", "ga_lnn", "plain_lnn"),
-            ("Plain LNN vs Logistic Regression", "plain_lnn", "logreg"),
             ("Plain LNN vs Small 1D-CNN", "plain_lnn", "cnn1d"),
         ]
         n = len(unique_seeds)

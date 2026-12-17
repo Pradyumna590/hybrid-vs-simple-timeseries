@@ -51,8 +51,10 @@ All stages and ablations were evaluated under a **frozen, equal-budget protocol*
 
 ### Limitations
 - **Validation saturation during GA:** Both GAs hit `100%` validation accuracy on just `180` validation samples, so the search could not separate top-performing configs.
+- **Reservoir excluded from GA search:** In both the synthetic and ECG5000 experiments, the Hybrid GA tunes `Hybrid2_LNN_KAN_NODE` *without* the reservoir readout; Stage 4 attaches the reservoir afterward using those GA-selected hyperparameters.
+- **Synthetic test-set scaling:** In `verify_suite.py`, the fresh synthetic test set is generated via `generate_dataset()`, which standardizes it using its own mean and std rather than the training set's mean and std. (On ECG5000 below, normalization is fit strictly on the training set.)
 - **Single data split across seeds:** All 5 seeds share one fixed train/val/test split, so reported `±` standard deviations reflect training randomness only (not split variance).
-- **Synthetic dataset near ceiling:** The synthetic sine-mixture task is too easy (~99.4–99.8%) to cleanly separate strong sequence models; a harder real-world benchmark (e.g., ECG5000 or UCI HAR) is needed to test whether the full hybrid outperforms a tuned LNN.
+- **Synthetic dataset near ceiling:** The synthetic sine-mixture task is too easy (~99.4–99.8%) to cleanly separate strong sequence models; see the **ECG5000** benchmark below for evaluation on a harder real-world dataset.
 
 ## Real-World Benchmark: ECG5000 (5 Seeds, 60/20/20 Stratified Splits)
 
@@ -128,8 +130,14 @@ pip install -r requirements.txt
 # Quick single-run demo (180-sample test split, varying stage epochs)
 python main.py
 
-# Full frozen 5-seed verification & ablation suite (2,400-sample fresh test, 45 epochs)
+# Full frozen 5-seed synthetic verification & ablation suite (2,400-sample fresh test, 45 epochs)
 python verify_suite.py
+
+# Real-world ECG5000 benchmark (auto-downloads raw files into datasets/ECG5000/ if missing)
+# Test 1 seed first (~18 min on CPU):
+python ecg5000_benchmark.py --seeds 0
+# Run all 5 seeds (~1.5–2 hrs on CPU):
+python ecg5000_benchmark.py --seeds 0 1 2 3 4
 ```
 
 Raw verification artifacts are saved to:

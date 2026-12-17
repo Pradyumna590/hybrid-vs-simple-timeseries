@@ -1,0 +1,9 @@
+comparison,per_seed_diffs,mean_diff_pp,std_pp,ci95_low,ci95_high
+Logistic Regression vs Small 1D-CNN,"[2.72, 4.82, 11.72, 4.04, 2.99]",5.26,3.71,0.65,9.86
+Logistic Regression vs Plain LNN,"[-0.43, 3.25, 5.36, 6.95, 5.26]",4.08,2.84,0.55,7.61
+Logistic Regression vs Stage 4,"[6.07, 0.31, 5.07, 3.45, -1.81]",2.62,3.3,-1.48,6.72
+Logistic Regression vs GA-tuned LNN,"[-3.06, 2.84, 1.22, -1.24, 7.54]",1.46,4.08,-3.61,6.53
+Stage 4 vs GA-tuned LNN,"[-9.13, 2.53, -3.85, -4.69, 9.35]",-1.16,7.2,-10.1,7.78
+Stage 4 vs Plain LNN,"[-6.5, 2.94, 0.29, 3.5, 7.07]",1.46,5.07,-4.83,7.75
+GA-tuned LNN vs Plain LNN,"[2.63, 0.41, 4.14, 8.19, -2.27]",2.62,3.94,-2.28,7.52
+Plain LNN vs Small 1D-CNN,"[3.15, 1.56, 6.36, -2.92, -2.27]",1.18,3.86,-3.61,5.97

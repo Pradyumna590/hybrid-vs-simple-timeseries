@@ -1,0 +1,5 @@
+Test set: n=2400, seed=20261217, overlap={'exact_overlap': 0, 'min_l2_distance': 8.629190444946289}
+Hybrid GA (678.33s): best_val=100.00%, cfg={'hidden_dim': 128, 'grid_size': 6, 'lnn_dt': 0.3, 'solver': 'euler'}
+Hybrid GA history: [0.9833333333333333, 1.0, 1.0, 1.0, 1.0, 1.0]
+LNN GA (450.94s): best_val=100.00%, cfg={'hidden_dim': 128, 'lnn_dt': 0.3}
+LNN GA history: [0.8388888888888889, 0.8666666666666667, 0.9222222222222223, 0.9222222222222223, 0.9944444444444445, 1.0]

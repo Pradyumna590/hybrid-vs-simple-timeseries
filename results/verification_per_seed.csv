@@ -1,0 +1,46 @@
+stage_key,stage,seed,test_accuracy,test_precision,test_recall,test_f1,best_val_acc,trainable_params,total_params_incl_buffers,train_time_sec,ga_search_time_sec
+stage0_kan,Stage 0: KAN (baseline),0,52.0833,53.8421,52.0833,51.6633,62.2222,2592,2608,15.68,0.0
+stage0_kan,Stage 0: KAN (baseline),1,53.4167,52.912,53.4167,52.814,61.1111,2592,2608,15.7,0.0
+stage0_kan,Stage 0: KAN (baseline),2,53.7083,51.8984,53.7083,52.1611,61.6667,2592,2608,15.8,0.0
+stage0_kan,Stage 0: KAN (baseline),3,53.1667,53.318,53.1667,52.8576,61.6667,2592,2608,15.49,0.0
+stage0_kan,Stage 0: KAN (baseline),4,54.0,54.0915,54.0,54.0417,61.1111,2592,2608,15.45,0.0
+stage0_node_mlp,Stage 0: Neural ODE / MLP (baseline),0,53.2917,51.6413,53.2917,51.6427,61.1111,2435,2435,18.92,0.0
+stage0_node_mlp,Stage 0: Neural ODE / MLP (baseline),1,53.0,51.9806,53.0,52.0229,60.5556,2435,2435,19.07,0.0
+stage0_node_mlp,Stage 0: Neural ODE / MLP (baseline),2,53.5833,51.619,53.5833,51.7168,61.1111,2435,2435,18.94,0.0
+stage0_node_mlp,Stage 0: Neural ODE / MLP (baseline),3,53.6667,51.8363,53.6667,52.0207,60.5556,2435,2435,18.95,0.0
+stage0_node_mlp,Stage 0: Neural ODE / MLP (baseline),4,54.0417,52.718,54.0417,52.9307,60.5556,2435,2435,19.01,0.0
+stage0_lnn,Stage 0: LNN (baseline),0,99.8333,99.8335,99.8333,99.8333,100.0,2659,2659,158.64,0.0
+stage0_lnn,Stage 0: LNN (baseline),1,99.2917,99.2945,99.2917,99.2915,98.8889,2659,2659,159.2,0.0
+stage0_lnn,Stage 0: LNN (baseline),2,99.4583,99.4587,99.4583,99.4584,100.0,2659,2659,158.98,0.0
+stage0_lnn,Stage 0: LNN (baseline),3,99.4583,99.4613,99.4583,99.4585,99.4444,2659,2659,159.26,0.0
+stage0_lnn,Stage 0: LNN (baseline),4,98.75,98.7527,98.75,98.7494,98.3333,2659,2659,158.49,0.0
+stage1_hybrid1,Stage 1: Hybrid 1 (KAN + Neural ODE),0,53.375,53.0089,53.375,52.9024,61.1111,18755,18771,44.49,0.0
+stage1_hybrid1,Stage 1: Hybrid 1 (KAN + Neural ODE),1,53.7917,51.9881,53.7917,52.1657,62.2222,18755,18771,44.38,0.0
+stage1_hybrid1,Stage 1: Hybrid 1 (KAN + Neural ODE),2,52.0417,54.5831,52.0417,52.6031,61.1111,18755,18771,44.29,0.0
+stage1_hybrid1,Stage 1: Hybrid 1 (KAN + Neural ODE),3,53.6667,52.1581,53.6667,52.4275,61.6667,18755,18771,44.54,0.0
+stage1_hybrid1,Stage 1: Hybrid 1 (KAN + Neural ODE),4,53.0833,52.7493,53.0833,52.4171,61.1111,18755,18771,44.45,0.0
+stage2_hybrid2,Stage 2: Hybrid 2 (LNN + KAN + Neural ODE),0,98.0417,98.0387,98.0417,98.0374,97.2222,21091,21107,115.91,0.0
+stage2_hybrid2,Stage 2: Hybrid 2 (LNN + KAN + Neural ODE),1,96.625,96.6629,96.625,96.621,97.7778,21091,21107,115.59,0.0
+stage2_hybrid2,Stage 2: Hybrid 2 (LNN + KAN + Neural ODE),2,98.5417,98.54,98.5417,98.54,98.3333,21091,21107,115.39,0.0
+stage2_hybrid2,Stage 2: Hybrid 2 (LNN + KAN + Neural ODE),3,97.7917,97.8083,97.7917,97.7803,97.2222,21091,21107,116.02,0.0
+stage2_hybrid2,Stage 2: Hybrid 2 (LNN + KAN + Neural ODE),4,98.125,98.1274,98.125,98.1192,98.8889,21091,21107,116.51,0.0
+ablation_a_lnn_ga,Ablation A: LNN (GA-tuned),0,99.7083,99.7096,99.7083,99.7082,100.0,35203,35203,119.68,450.94
+ablation_a_lnn_ga,Ablation A: LNN (GA-tuned),1,99.875,99.8752,99.875,99.875,100.0,35203,35203,119.64,450.94
+ablation_a_lnn_ga,Ablation A: LNN (GA-tuned),2,99.4583,99.4639,99.4583,99.4575,100.0,35203,35203,119.62,450.94
+ablation_a_lnn_ga,Ablation A: LNN (GA-tuned),3,99.5417,99.5469,99.5417,99.5414,99.4444,35203,35203,119.88,450.94
+ablation_a_lnn_ga,Ablation A: LNN (GA-tuned),4,99.7083,99.7098,99.7083,99.7081,99.4444,35203,35203,119.19,450.94
+ablation_b_lnn_ga_res,Ablation B: LNN (GA-tuned) + Reservoir,0,99.5833,99.5868,99.5833,99.5829,100.0,36227,134531,117.62,450.94
+ablation_b_lnn_ga_res,Ablation B: LNN (GA-tuned) + Reservoir,1,99.8333,99.8342,99.8333,99.8333,100.0,36227,134531,117.03,450.94
+ablation_b_lnn_ga_res,Ablation B: LNN (GA-tuned) + Reservoir,2,99.625,99.6277,99.625,99.6246,100.0,36227,134531,116.98,450.94
+ablation_b_lnn_ga_res,Ablation B: LNN (GA-tuned) + Reservoir,3,99.625,99.6284,99.625,99.6248,100.0,36227,134531,117.65,450.94
+ablation_b_lnn_ga_res,Ablation B: LNN (GA-tuned) + Reservoir,4,99.3333,99.3436,99.3333,99.3325,100.0,36227,134531,116.92,450.94
+stage3_hybrid3_ga,Stage 3: Hybrid 3 (GA-tuned Hybrid 2),0,99.5833,99.5876,99.5833,99.5831,100.0,264579,264591,126.65,678.33
+stage3_hybrid3_ga,Stage 3: Hybrid 3 (GA-tuned Hybrid 2),1,99.8333,99.8338,99.8333,99.8333,100.0,264579,264591,125.9,678.33
+stage3_hybrid3_ga,Stage 3: Hybrid 3 (GA-tuned Hybrid 2),2,99.4583,99.464,99.4583,99.458,100.0,264579,264591,125.9,678.33
+stage3_hybrid3_ga,Stage 3: Hybrid 3 (GA-tuned Hybrid 2),3,99.625,99.628,99.625,99.6251,100.0,264579,264591,124.78,678.33
+stage3_hybrid3_ga,Stage 3: Hybrid 3 (GA-tuned Hybrid 2),4,99.625,99.6263,99.625,99.6248,100.0,264579,264591,125.26,678.33
+stage4_best_pipeline,Stage 4: Best Pipeline (GA-Hybrid2 + Reservoir),0,99.6667,99.67,99.6667,99.6667,100.0,265603,363919,154.39,678.33
+stage4_best_pipeline,Stage 4: Best Pipeline (GA-Hybrid2 + Reservoir),1,99.9167,99.9169,99.9167,99.9167,100.0,265603,363919,154.17,678.33
+stage4_best_pipeline,Stage 4: Best Pipeline (GA-Hybrid2 + Reservoir),2,99.6667,99.6675,99.6667,99.6665,100.0,265603,363919,154.73,678.33
+stage4_best_pipeline,Stage 4: Best Pipeline (GA-Hybrid2 + Reservoir),3,99.7917,99.7918,99.7917,99.7916,100.0,265603,363919,154.71,678.33
+stage4_best_pipeline,Stage 4: Best Pipeline (GA-Hybrid2 + Reservoir),4,99.8333,99.8335,99.8333,99.8333,100.0,265603,363919,155.22,678.33

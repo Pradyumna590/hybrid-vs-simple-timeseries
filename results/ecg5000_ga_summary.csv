@@ -1,0 +1,11 @@
+seed,ga_type,best_val_macro_f1,ga_time_sec,best_config
+0,LNN-GA,60.87,377.93,"{""hidden_dim"": 128, ""lnn_dt"": 0.3}"
+0,Hybrid-GA,54.24,401.09,"{""hidden_dim"": 32, ""grid_size"": 16, ""lnn_dt"": 0.2, ""solver"": ""midpoint""}"
+1,LNN-GA,54.1566,322.85,"{""hidden_dim"": 128, ""lnn_dt"": 0.2}"
+1,Hybrid-GA,53.293,327.21,"{""hidden_dim"": 32, ""grid_size"": 16, ""lnn_dt"": 0.3, ""solver"": ""rk4""}"
+2,LNN-GA,51.5015,304.87,"{""hidden_dim"": 64, ""lnn_dt"": 0.15}"
+2,Hybrid-GA,50.44,331.43,"{""hidden_dim"": 32, ""grid_size"": 10, ""lnn_dt"": 0.2, ""solver"": ""rk4""}"
+3,LNN-GA,51.9484,271.41,"{""hidden_dim"": 64, ""lnn_dt"": 0.2}"
+3,Hybrid-GA,55.4775,384.07,"{""hidden_dim"": 48, ""grid_size"": 10, ""lnn_dt"": 0.2, ""solver"": ""euler""}"
+4,LNN-GA,53.7603,303.42,"{""hidden_dim"": 96, ""lnn_dt"": 0.2}"
+4,Hybrid-GA,50.3511,355.0,"{""hidden_dim"": 128, ""grid_size"": 8, ""lnn_dt"": 0.3, ""solver"": ""midpoint""}"

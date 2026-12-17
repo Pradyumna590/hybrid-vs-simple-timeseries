@@ -1,0 +1,10 @@
+stage_key,stage,acc_mean,acc_std,f1_mean,f1_std,trainable_params,total_params_incl_buffers,train_time_mean_sec,ga_search_time_sec
+stage0_kan,Stage 0: KAN (baseline),53.28,0.74,52.71,0.89,2592,2608,15.62,0.0
+stage0_node_mlp,Stage 0: Neural ODE / MLP (baseline),53.52,0.39,52.07,0.51,2435,2435,18.98,0.0
+stage0_lnn,Stage 0: LNN (baseline),99.36,0.39,99.36,0.39,2659,2659,158.91,0.0
+stage1_hybrid1,Stage 1: Hybrid 1 (KAN + Neural ODE),53.19,0.7,52.5,0.27,18755,18771,44.43,0.0
+stage2_hybrid2,Stage 2: Hybrid 2 (LNN + KAN + Neural ODE),97.83,0.72,97.82,0.72,21091,21107,115.88,0.0
+ablation_a_lnn_ga,Ablation A: LNN (GA-tuned),99.66,0.16,99.66,0.16,35203,35203,119.6,450.94
+ablation_b_lnn_ga_res,Ablation B: LNN (GA-tuned) + Reservoir,99.6,0.18,99.6,0.18,36227,134531,117.24,450.94
+stage3_hybrid3_ga,Stage 3: Hybrid 3 (GA-tuned Hybrid 2),99.62,0.14,99.62,0.14,264579,264591,125.7,678.33
+stage4_best_pipeline,Stage 4: Best Pipeline (GA-Hybrid2 + Reservoir),99.78,0.11,99.77,0.11,265603,363919,154.64,678.33

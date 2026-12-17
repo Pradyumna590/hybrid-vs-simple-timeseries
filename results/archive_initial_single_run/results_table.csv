@@ -1,0 +1,8 @@
+stage,accuracy,precision,recall,f1,train_time_sec
+Stage 0: KAN (baseline),50.56,52.13,50.56,47.0,8.4
+Stage 0: Neural ODE / MLP dynamics (baseline),53.33,51.07,53.33,50.61,3.3
+Stage 0: Liquid Neural Network (baseline),93.33,93.4,93.33,93.35,21.9
+Stage 1: Hybrid 1 (KAN + Neural ODE),51.11,50.27,51.11,50.6,7.6
+Stage 2: Hybrid 2 (LNN + KAN + Neural ODE),93.89,93.87,93.89,93.87,40.5
+Stage 3: Hybrid 3 (GA-optimized Hybrid 2),99.44,99.45,99.44,99.44,86.2
+Stage 4: Best Pipeline (GA-Hybrid2 + Reservoir readout),100.0,100.0,100.0,100.0,91.1

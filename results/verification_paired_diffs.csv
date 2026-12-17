@@ -1,0 +1,31 @@
+comparison,seed,acc_diff_pct,f1_diff_pct
+Stage 4 vs Stage 3,0,0.0834,0.0836
+Stage 4 vs Stage 3,1,0.0834,0.0834
+Stage 4 vs Stage 3,2,0.2084,0.2085
+Stage 4 vs Stage 3,3,0.1667,0.1665
+Stage 4 vs Stage 3,4,0.2083,0.2085
+Stage 4 vs Stage 3,MEAN_STD,+0.15 +/- 0.06,+0.15 +/- 0.06
+Stage 3 vs Stage 2,0,1.5416,1.5457
+Stage 3 vs Stage 2,1,3.2083,3.2123
+Stage 3 vs Stage 2,2,0.9166,0.918
+Stage 3 vs Stage 2,3,1.8333,1.8448
+Stage 3 vs Stage 2,4,1.5,1.5056
+Stage 3 vs Stage 2,MEAN_STD,+1.80 +/- 0.85,+1.81 +/- 0.86
+Stage 3 vs Tuned LNN (Ablation A),0,-0.125,-0.1251
+Stage 3 vs Tuned LNN (Ablation A),1,-0.0417,-0.0417
+Stage 3 vs Tuned LNN (Ablation A),2,0.0,0.0005
+Stage 3 vs Tuned LNN (Ablation A),3,0.0833,0.0837
+Stage 3 vs Tuned LNN (Ablation A),4,-0.0833,-0.0833
+Stage 3 vs Tuned LNN (Ablation A),MEAN_STD,-0.03 +/- 0.08,-0.03 +/- 0.08
+Stage 4 vs Tuned LNN+Res (Ablation B),0,0.0834,0.0838
+Stage 4 vs Tuned LNN+Res (Ablation B),1,0.0834,0.0834
+Stage 4 vs Tuned LNN+Res (Ablation B),2,0.0417,0.0419
+Stage 4 vs Tuned LNN+Res (Ablation B),3,0.1667,0.1668
+Stage 4 vs Tuned LNN+Res (Ablation B),4,0.5,0.5008
+Stage 4 vs Tuned LNN+Res (Ablation B),MEAN_STD,+0.18 +/- 0.19,+0.18 +/- 0.19
+Tuned LNN+Res vs Tuned LNN,0,-0.125,-0.1253
+Tuned LNN+Res vs Tuned LNN,1,-0.0417,-0.0417
+Tuned LNN+Res vs Tuned LNN,2,0.1667,0.1671
+Tuned LNN+Res vs Tuned LNN,3,0.0833,0.0834
+Tuned LNN+Res vs Tuned LNN,4,-0.375,-0.3756
+Tuned LNN+Res vs Tuned LNN,MEAN_STD,-0.06 +/- 0.21,-0.06 +/- 0.21

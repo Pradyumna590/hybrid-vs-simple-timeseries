@@ -1,8 +1,10 @@
-# GA-Optimized LNN + KAN-NeuralODE Hybrid (+ Reservoir Readout)
+# Do Complex Hybrids Beat Simple Models on Time Series?
 
 A step-by-step deep learning hybridization study combining **Kolmogorov-Arnold Networks (KAN)**, **Neural ODEs**, **Liquid Neural Networks (LNN)**, a **Genetic Algorithm (GA)** for hyperparameter search, and a **Leaky Echo State Network (Reservoir)** readout on multivariate time-series classification.
 
 > **Final conclusion:** *The full pipeline scored highest on synthetic data, but that edge did not carry over to real ECG data. There, a 705-parameter linear model had the best average macro F1, and no neural model clearly beat it.*
+
+![Macro F1 vs Trainable Parameter Count](results/f1_vs_params.png)
 
 ## Verified Benchmark Results (5 Seeds, 45 Epochs, Fresh 2,400-Sample Test Set)
 
@@ -58,7 +60,7 @@ All stages and ablations were evaluated under a **frozen, equal-budget protocol*
 
 ## Real-World Benchmark: ECG5000 (5 Seeds, 60/20/20 Stratified Splits)
 
-> **Split note:** Official ECG5000 files were pooled (`9,500` rows, `4,500` exact duplicate feature vectors removed → `5,000` unique univariate series of length `140`, 5 classes: `c0=2919, c1=1767, c2=96, c3=194, c4=24`), and a **new stratified 60/20/20 train/val/test split** (`3000/1000/1000`) was created per seed (`0–4`). **These results are NOT directly comparable to papers using the official 500/4500 split.**
+> **Split & source note:** Files were downloaded from a third-party GitHub mirror (`tejaslodaya/timeseries-clustering-vae`). Pooling them gave 9,500 rows; removing 4,500 exact duplicates left the 5,000 unique ECG5000 series (length `140`, 5 classes: `c0=2919, c1=1767, c2=96, c3=194, c4=24`). A **new stratified 60/20/20 train/val/test split** (`3000/1000/1000`) was created per seed (`0–4`). **These results are NOT directly comparable to papers using the official 500/4500 split.**
 
 Protocol (`ecg5000_benchmark.py`, frozen before seeing test results; Seed 0 reused verbatim from timing run):
 - **Normalization:** Z-score fit on **train only** per seed.
